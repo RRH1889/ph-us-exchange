@@ -14,6 +14,7 @@
     .logo { font-size: 22px; font-weight: 800; color: #0f172a; }
     .logo span { color: #1d4ed8; }
     .badge { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; margin-left: 8px; }
+    .nav-links a { color: #475569; text-decoration: none; font-size: 13px; font-weight: 600; margin-right: 18px; }
     .btn-nav { background: #1e3a8a; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 8px; }
     .hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 48px 24px; }
     .hero-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center; }
@@ -41,11 +42,17 @@
     .card p.sub { font-size: 13px; color: #64748b; margin-bottom: 16px; }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
     th { background: #f8fafc; color: #64748b; font-size: 11px; text-transform: uppercase; padding: 12px; border-bottom: 1px solid #e2e8f0; }
-    td { padding: 12px; border-bottom: 1px solid #f1f5f9; }
+    td { padding: 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
     tr.highlight { background: #eff6ff; font-weight: 700; color: #1e3a8a; }
+    .sub-note { display: block; font-size: 12px; font-weight: 400; color: #64748b; margin-top: 2px; }
     .right { text-align: right; font-weight: 800; }
+    .bank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .bank-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+    .bank-box h3 { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+    .bank-box p { font-size: 13px; color: #475569; margin-bottom: 8px; }
+    .pill { display: inline-block; background: #e2e8f0; color: #1e293b; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin: 2px 4px 2px 0; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .form-grid input, .form-grid select { padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
+    .form-grid input, .form-grid select { padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #fff; }
     .btn-gold { background: #fbbf24; color: #0f172a; border: none; border-radius: 10px; font-weight: 800; font-size: 14px; padding: 12px 20px; cursor: pointer; }
     .msg { display: none; margin-top: 14px; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
     footer { background: #0f172a; color: #94a3b8; text-align: center; font-size: 12px; padding: 24px; margin-top: 40px; }
@@ -53,12 +60,16 @@
 </head>
 <body>
 
-  <div class="topbar"><span class="dot"></span>Live Desk Open: Same-day USD ⇄ PHP Cash Pickup &amp; Bank Transfers in Cebu</div>
+  <div class="topbar"><span class="dot"></span>Live Desk Open: Same-day USD ⇄ PHP Cash Pickup &amp; Bank Transfers in Cebu &amp; Nationwide</div>
 
   <header>
     <div class="nav-wrap">
       <div><span class="logo">Mandaue<span>FX</span></span><span class="badge">USD ⇄ PHP</span></div>
-      <a href="#pickup" class="btn-nav">Lock Rate</a>
+      <div class="nav-links">
+        <a href="#compare">Rates</a>
+        <a href="#banks">Supported Banks</a>
+        <a href="#pickup" class="btn-nav" style="color:#fff;margin-right:0;">Lock Rate</a>
+      </div>
     </div>
   </header>
 
@@ -66,7 +77,7 @@
     <div class="hero-grid">
       <div>
         <h1>Fast, Fair <span>USD &amp; PHP</span> Money Exchange.</h1>
-        <p>Convert US Dollars and Philippine Pesos at bank-beating rates. Reserve physical cash for same-day pickup in Mandaue and Cebu City, or send directly to local banks and GCash.</p>
+        <p>Convert US Dollars and Philippine Pesos at bank-beating rates. Reserve physical cash in Mandaue and Cebu City, or send directly to major Philippine and US bank accounts.</p>
         <div class="stats">
           <div><div class="stat-val">₱63.90</div><div class="stat-lbl">We Buy USD</div></div>
           <div><div class="stat-val">₱64.15</div><div class="stat-lbl">We Sell USD</div></div>
@@ -89,9 +100,9 @@
         <div class="field">
           <label>Delivery Method</label>
           <select id="methodSelect" onchange="calculate()">
-            <option value="0">Branch Cash Pickup (₱0 Fee)</option>
-            <option value="150">Philippine Bank Transfer (₱150 Fee)</option>
-            <option value="50">GCash / Maya E-Wallet (₱50 Fee)</option>
+            <option value="0">Branch Cash Pickup – Mandaue / Cebu (₱0 Fee)</option>
+            <option value="150">Philippine Bank Transfer – BDO, BPI, UnionBank, Metrobank (₱150 Fee)</option>
+            <option value="50">Instant E-Wallet – GCash or Maya (₱50 Fee)</option>
           </select>
         </div>
         <div class="result-box">
@@ -104,59 +115,42 @@
   </section>
 
   <div class="container">
-    <div class="card">
+    <div id="compare" class="card">
       <h2>Live Rate Comparison Table</h2>
-      <p class="sub">Compare your payout against major banks and transfer apps.</p>
+      <p class="sub">Compare our payout against major Philippine banks and international transfer apps.</p>
       <table>
         <thead>
-          <tr><th>Provider</th><th>Rate</th><th>Fee</th><th class="right">Estimated Payout</th></tr>
+          <tr><th>Provider &amp; Details</th><th>Exchange Rate</th><th>Fee</th><th class="right">Estimated Payout</th></tr>
         </thead>
         <tbody id="comparisonBody"></tbody>
       </table>
     </div>
 
-    <div id="pickup" class="card">
-      <h2>Reserve Branch Cash Pickup</h2>
-      <p class="sub">Lock in your rate for 2 hours at our Mandaue or Cebu City counters.</p>
-      <form class="form-grid" onsubmit="bookPickup(event)">
-        <input type="text" required placeholder="Full Name (as on Valid ID)" />
-        <select>
-          <option>Mandaue City – A.S. Fortuna Branch</option>
-          <option>Cebu City – Ayala Center Branch</option>
-          <option>Cebu City – IT Park Branch</option>
-        </select>
-        <button type="submit" class="btn-gold">Confirm Rate Lock</button>
-      </form>
-      <div id="bookingMsg" class="msg"></div>
-    </div>
-  </div>
-
-  <footer>MandaueFX • Philippine – US Foreign Currency Exchange • Mandaue City, Cebu • Valid Government ID Required</footer>
-
-  <script>
-    var mode = 'USD_TO_PHP';
-    var rates = [
-      { id: 'ours', name: 'MandaueFX (Our Rate)', buy: 63.90, sell: 64.15, feeUsd: 0 },
-      { id: 'wise', name: 'Wise', buy: 64.05, sell: 64.05, feeUsd: 6.50 },
-      { id: 'bpi', name: 'BPI Forex', buy: 63.70, sell: 64.20, feeUsd: 0 },
-      { id: 'bdo', name: 'BDO Forex', buy: 63.80, sell: 64.30, feeUsd: 0 },
-      { id: 'sec', name: 'Security Bank', buy: 64.00, sell: 64.50, feeUsd: 0 }
-    ];
-
-    function setMode(m) {
-      mode = m;
-      document.getElementById('btnBuy').className = m === 'USD_TO_PHP' ? 'toggle-btn active' : 'toggle-btn';
-      document.getElementById('btnSell').className = m === 'PHP_TO_USD' ? 'toggle-btn active' : 'toggle-btn';
-      document.getElementById('sendLabel').innerText = m === 'USD_TO_PHP' ? 'You Send (USD)' : 'You Send (PHP)';
-      document.getElementById('receiveLabel').innerText = m === 'USD_TO_PHP' ? 'Recipient Gets (PHP)' : 'Recipient Gets (USD)';
-      document.getElementById('amountInput').value = m === 'USD_TO_PHP' ? 1000 : 50000;
-      calculate();
-    }
-
-    function calculate() {
-      var amt = parseFloat(document.getElementById('amountInput').value) || 0;
-      var fee = parseFloat(document.getElementById('methodSelect').value) || 0;
-      if (mode === 'USD_TO_PHP') {
-        var r = rates[0].buy;
-        var out = Math.max(0, (amt * r) - fee);
-        document.getElementById('resultOutput').innerText = '₱' + out.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    <div id="banks" class="card">
+      <h2>Supported Banks &amp; Payout Partners</h2>
+      <p class="sub">We support direct transfers to all major Philippine banks, e-wallets, and US accounts.</p>
+      <div class="bank-grid">
+        <div class="bank-box">
+          <h3>🇵🇭 Philippine Banks (InstaPay &amp; PESONet)</h3>
+          <p>Instant credit up to ₱50,000 via InstaPay; same-day settlement for larger amounts via PESONet.</p>
+          <div>
+            <span class="pill">BDO Unibank</span>
+            <span class="pill">BPI</span>
+            <span class="pill">UnionBank</span>
+            <span class="pill">Metrobank</span>
+            <span class="pill">Security Bank</span>
+            <span class="pill">LandBank</span>
+            <span class="pill">RCBC</span>
+            <span class="pill">Chinabank</span>
+          </div>
+        </div>
+        <div class="bank-box">
+          <h3>📱 Philippine E-Wallets</h3>
+          <p>Real-time transfers directly to verified mobile wallet accounts (₱50 flat fee).</p>
+          <div>
+            <span class="pill">GCash</span>
+            <span class="pill">Maya</span>
+            <span class="pill">GoTyme Bank</span>
+            <span class="pill">SeaBank PH</span>
+          </div>
+        </div>
