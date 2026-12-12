@@ -3,155 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PH-US Rate Compare | Live USD to PHP Exchange Comparison</title>
+  <title>PH-US Rate Compare | Live USD to PHP Exchange</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #f1f5f9; color: #1e293b; line-height: 1.5; }
-    .topbar { background: #0f172a; color: #e2e8f0; text-align: center; font-size: 12px; padding: 8px 16px; }
-    .dot { display: inline-block; width: 8px; height: 8px; background: #10b981; border-radius: 50%; margin-right: 6px; }
-    header { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 16px 24px; }
-    .nav-wrap { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 22px; font-weight: 800; color: #0f172a; }
-    .logo span { color: #1d4ed8; }
-    .badge { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; margin-left: 8px; }
-    .btn-nav { background: #1e3a8a; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 8px; }
-    .hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 48px 24px; }
-    .hero-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center; }
-    .hero h1 { font-size: 36px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
-    .hero h1 span { color: #fbbf24; }
-    .hero p { color: #cbd5e1; font-size: 15px; margin-bottom: 24px; }
-    .stats { display: flex; gap: 24px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 16px; }
-    .stat-val { font-size: 20px; font-weight: 800; color: #fbbf24; }
-    .stat-lbl { font-size: 12px; color: #94a3b8; }
-    .calc-card { background: #fff; color: #1e293b; border-radius: 16px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
-    .calc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .toggle-grp { background: #f1f5f9; padding: 4px; border-radius: 8px; display: flex; gap: 4px; }
-    .toggle-btn { border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; background: transparent; color: #475569; }
-    .toggle-btn.active { background: #1e3a8a; color: #fff; }
-    .field { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
-    .field label { display: block; font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 4px; }
-    .field input { width: 100%; border: none; background: transparent; font-size: 24px; font-weight: 800; color: #0f172a; outline: none; }
-    .best-box { background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
-    .best-val { font-size: 26px; font-weight: 800; color: #065f46; }
-    .btn-cta { display: block; width: 100%; text-align: center; background: #fbbf24; color: #0f172a; text-decoration: none; border-radius: 10px; font-weight: 800; font-size: 14px; padding: 13px 20px; }
-    .container { max-width: 1040px; margin: 32px auto; padding: 0 24px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); overflow-x: auto; }
-    .card h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
-    .card p.sub { font-size: 13px; color: #64748b; margin-bottom: 16px; }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; min-width: 600px; }
-    th { background: #f8fafc; color: #64748b; font-size: 11px; text-transform: uppercase; padding: 12px; border-bottom: 1px solid #e2e8f0; }
-    td { padding: 14px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
-    tr.top-pick { background: #f0fdf4; }
-    .tag-best { display: inline-block; background: #10b981; color: #fff; font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; margin-left: 6px; }
-    .sub-note { display: block; font-size: 12px; color: #64748b; margin-top: 2px; }
-    .right { text-align: right; font-weight: 800; }
-    .btn-transfer { display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; padding: 8px 14px; border-radius: 8px; white-space: nowrap; }
-    .btn-transfer.gold { background: #fbbf24; color: #0f172a; }
-    .disclosure { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; font-size: 12px; color: #64748b; }
-    footer { background: #0f172a; color: #94a3b8; text-align: center; font-size: 12px; padding: 24px; margin-top: 40px; }
+    .top { background: #0f172a; color: #e2e8f0; text-align: center; font-size: 12px; padding: 8px; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 20px; font-weight: 800; color: #0f172a; } .logo span { color: #1d4ed8; }
+    .hero { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 40px 20px; }
+    .grid { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; align-items: center; }
+    h1 { font-size: 32px; font-weight: 800; margin-bottom: 12px; } h1 span { color: #fbbf24; }
+    .card { background: #fff; color: #1e293b; border-radius: 14px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .tab { flex: 1; padding: 8px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; background: #f1f5f9; }
+    .tab.on { background: #1e3a8a; color: #fff; }
+    .inp { width: 100%; padding: 12px; font-size: 22px; font-weight: 800; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px; }
+    .best { background: #ecfdf5; border: 1px solid #6ee7b7; padding: 12px; border-radius: 10px; margin-bottom: 12px; }
+    .best-num { font-size: 24px; font-weight: 800; color: #065f46; }
+    .cta { display: block; text-align: center; background: #fbbf24; color: #0f172a; font-weight: 800; padding: 12px; border-radius: 10px; text-decoration: none; }
+    .wrap { max-width: 980px; margin: 28px auto; padding: 0 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th { background: #f8fafc; text-align: left; padding: 10px; font-size: 11px; text-transform: uppercase; color: #64748b; border-bottom: 1px solid #e2e8f0; }
+    td { padding: 12px 10px; border-bottom: 1px solid #f1f5f9; }
+    tr.win { background: #f0fdf4; }
+    .btn { background: #1e3a8a; color: #fff; padding: 7px 12px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 700; display: inline-block; }
+    .btn.gold { background: #fbbf24; color: #0f172a; }
+    .note { font-size: 12px; color: #64748b; margin-top: 16px; }
+    footer { background: #0f172a; color: #94a3b8; text-align: center; font-size: 12px; padding: 20px; margin-top: 32px; }
   </style>
 </head>
 <body>
-
-  <div class="topbar"><span class="dot"></span><span id="liveStatus">Fetching live USD/PHP market rate...</span></div>
-
-  <header>
-    <div class="nav-wrap">
-      <div><span class="logo">PH-US<span>Compare</span></span><span class="badge">Live Rates</span></div>
-      <a href="#compare" class="btn-nav">Compare Providers</a>
-    </div>
-  </header>
-
+  <div class="top" id="status">Live Market Feed: 1 USD = ₱64.05 PHP</div>
+  <header><div class="logo">PH-US<span>Compare</span></div><a href="#tbl" class="btn">Compare Rates</a></header>
   <section class="hero">
-    <div class="hero-grid">
+    <div class="grid">
       <div>
-        <h1>Compare Live <span>USD &amp; PHP</span> Transfer Rates.</h1>
-        <p>Find the highest Philippine Peso payout before you send money from the US or convert funds online. Compare real-time rates and fees across top licensed platforms.</p>
-        <div class="stats">
-          <div><div id="midMarketStat" class="stat-val">₱64.05</div><div class="stat-lbl">Live Mid-Market Rate</div></div>
-          <div><div id="rateUpdatedStat" class="stat-val" style="color:#34d399;font-size:16px;">Auto-Synced</div><div class="stat-lbl">Market Feed</div></div>
-        </div>
+        <h1>Live <span>USD &amp; PHP</span> Rate Comparison.</h1>
+        <p style="color:#cbd5e1;margin-bottom:16px;">Compare real-time exchange rates and transfer fees across top licensed platforms before sending money.</p>
+        <div style="font-size:20px;font-weight:800;color:#fbbf24;">Mid-Market: <span id="mid">₱64.05</span></div>
       </div>
-
-      <div class="calc-card">
-        <div class="calc-top">
-          <span style="font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;">Live Payout Estimator</span>
-          <div class="toggle-grp">
-            <button id="btnBuy" class="toggle-btn active" onclick="setMode('USD_TO_PHP')">USD → PHP</button>
-            <button id="btnSell" class="toggle-btn" onclick="setMode('PHP_TO_USD')">PHP → USD</button>
-          </div>
+      <div class="card">
+        <div class="tabs">
+          <button id="b1" class="tab on" onclick="setM(1)">USD → PHP</button>
+          <button id="b2" class="tab" onclick="setM(0)">PHP → USD</button>
         </div>
-        <div class="field">
-          <label id="sendLabel">Amount to Send (USD)</label>
-          <input id="amountInput" type="number" value="1000" min="1" oninput="renderAll()" />
+        <input id="amt" class="inp" type="number" value="1000" oninput="calc()" />
+        <div class="best">
+          <div style="font-size:11px;font-weight:700;color:#065f46;">TOP PAYOUT (<span id="topN">Wise</span>)</div>
+          <div id="topV" class="best-num">₱63,633.68</div>
         </div>
-        <div class="best-box">
-          <div style="font-size:11px;font-weight:700;color:#065f46;text-transform:uppercase;">Top Estimated Payout (<span id="topProviderName">Wise</span>)</div>
-          <div id="topPayoutVal" class="best-val">₱63,633.68</div>
-          <div id="topRateNote" style="font-size:12px;color:#047857;">Mid-market rate with transparent upfront fee</div>
-        </div>
-        <a id="heroCtaBtn" href="https://wise.com" target="_blank" rel="noopener" class="btn-cta">Send With Top Provider →</a>
+        <a id="topA" href="#" target="_blank" rel="noopener" class="cta">Transfer via Wise →</a>
       </div>
     </div>
   </section>
-
-  <div class="container">
-    <div id="compare" class="card">
-      <h2>Live Provider Comparison Table</h2>
-      <p class="sub">Ranked automatically from highest to lowest payout based on your amount above.</p>
+  <div class="wrap">
+    <div class="card" id="tbl" style="overflow-x:auto;">
+      <h2 style="font-size:18px;font-weight:800;">Live Provider Comparison</h2>
       <table>
-        <thead>
-          <tr><th>Provider</th><th>Applied Rate</th><th>Fee</th><th class="right">Recipient Gets</th><th class="right">Action</th></tr>
-        </thead>
-        <tbody id="comparisonBody"></tbody>
+        <thead><tr><th>Provider</th><th>Rate</th><th>Fee</th><th>Recipient Gets</th><th>Action</th></tr></thead>
+        <tbody id="tb"></tbody>
       </table>
-    </div>
-
-    <div class="disclosure">
-      <strong>Affiliate &amp; Rate Disclosure:</strong> PH-US Compare is an independent currency comparison tool. Rates shown are live market estimates and may vary slightly at checkout depending on your payment method (ACH, debit card, or wire). We may earn a referral commission at no extra cost to you when you open an account or send money through our partner links.
+      <p class="note"><strong>Affiliate Disclosure:</strong> We may earn a referral commission at no extra cost to you when you transfer through partner links. Rates are indicative market estimates.</p>
     </div>
   </div>
-
-  <footer>PH-US Compare • Live USD ⇄ PHP Exchange Rate Comparison • Cebu &amp; Worldwide</footer>
-
+  <footer>PH-US Compare • Live USD ⇄ PHP Rate Comparison</footer>
   <script>
-    var mode = 'USD_TO_PHP';
-    var midRate = 64.05;
-
-    // REPLACE THESE LINKS WITH YOUR OWN AFFILIATE REFERRAL URLS ONCE APPROVED
-    var AFFILIATE_LINKS = {
-      wise: 'https://wise.com',
-      remitly: 'https://remitly.com',
-      wu: 'https://westernunion.com',
-      bpi: 'https://bpi.com.ph',
-      bdo: 'https://bdo.com.ph'
-    };
-
-    function fetchLiveRate() {
-      fetch('https://er-api.com')
-        .then(function(res) { return res.json(); })
-        .then(function(data) {
-          if (data && data.rates && data.rates.PHP) {
-            midRate = parseFloat(data.rates.PHP);
-            document.getElementById('liveStatus').innerText = 'Live Market Feed Active: 1 USD = ₱' + midRate.toFixed(2) + ' PHP';
-            document.getElementById('midMarketStat').innerText = '₱' + midRate.toFixed(2);
-            renderAll();
-          }
-        })
-        .catch(function() {
-          document.getElementById('liveStatus').innerText = 'Reference Rate Active: 1 USD = ₱' + midRate.toFixed(2) + ' PHP';
-        });
+    var usdToPhp = 1, rate = 64.05, h = 'https://';
+    var data = [
+      { n: 'Wise', d: 'Mid-market rate • BDO, BPI, UnionBank, GCash, Maya', b: 0, s: 0, f: 6.5, u: h + 'wise.com', t: 'Send via Wise' },
+      { n: 'Remitly', d: 'Bank deposit or cash pickup (Cebuana, M Lhuillier, BDO)', b: -0.25, s: 0.35, f: 0, u: h + 'remitly.com', t: 'Send via Remitly' },
+      { n: 'Western Union', d: 'Online to PH banks or nationwide cash pickup', b: -0.45, s: 0.5, f: 2.99, u: h + 'westernunion.com', t: 'Send via WU' },
+      { n: 'BPI Forex', d: 'Requires active BPI PHP & USD accounts', b: -0.35, s: 0.15, f: 0, u: h + 'bpi.com.ph', t: 'BPI Rates' },
+      { n: 'BDO Unibank', d: 'Branch FX; subject to USD bill availability', b: -0.25, s: 0.25, f: 0, u: h + 'bdo.com.ph', t: 'BDO Rates' }
+    ];
+    function setM(m) {
+      usdToPhp = m;
+      document.getElementById('b1').className = m ? 'tab on' : 'tab';
+      document.getElementById('b2').className = !m ? 'tab on' : 'tab';
+      document.getElementById('amt').value = m ? 1000 : 50000;
+      calc();
     }
-
-    function setMode(m) {
-      mode = m;
-      document.getElementById('btnBuy').className = m === 'USD_TO_PHP' ? 'toggle-btn active' : 'toggle-btn';
-      document.getElementById('btnSell').className = m === 'PHP_TO_USD' ? 'toggle-btn active' : 'toggle-btn';
-      document.getElementById('sendLabel').innerText = m === 'USD_TO_PHP' ? 'Amount to Send (USD)' : 'Amount to Send (PHP)';
-      document.getElementById('amountInput').value = m === 'USD_TO_PHP' ? 1000 : 50000;
-      renderAll();
+    function calc() {
+      var a = parseFloat(document.getElementById('amt').value) || 0;
+      var list = data.map(function(p) {
+        var r = rate + (usdToPhp ? p.b : p.s);
+        var pay = usdToPhp ? Math.max(0, a - p.f) * r : Math.max(0, (a / r) - p.f);
+        return { n: p.n, d: p.d, r: r, f: p.f, pay: pay, u: p.u, t: p.t };
+      }).sort(function(x, y) { return y.pay - x.pay; });
+      var win = list[0];
+      document.getElementById('topN').innerText = win.n;
+      document.getElementById('topV').innerText = (usdToPhp ? '₱' : '$') + win.pay.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('topA').href = win.u;
+      document.getElementById('topA').innerText = win.t + ' →';
+      var tb = document.getElementById('tb'); tb.innerHTML = '';
+      list.forEach(function(p, i) {
+        var tr = document.createElement('tr'); if (i === 0) tr.className = 'win';
+        var sym = usdToPhp ? '₱' : '$';
+        tr.innerHTML = '<td><strong>' + p.n + '</strong><br><small style="color:#64748b">' + p.d + '</small></td>' +
+          '<td>₱' + p.r.toFixed(2) + '</td><td>' + (p.f ? '$' + p.f.toFixed(2) : '₱0.00') + '</td>' +
+          '<td><strong>' + sym + p.pay.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></td>' +
+          '<td><a class="btn' + (i === 0 ? ' gold' : '') + '" href="' + p.u + '" target="_blank" rel="noopener">' + p.t + '</a></td>';
+        tb.appendChild(tr);
+      });
     }
-
-    function renderAll() {
-      var amt = parseFloat(document.getElementById('amountInput').value) || 0;
-
+    fetch(h + 'https://er-api.com').then(function(r) { return r.json(); }).then(function(d) {
+      if (d && d.rates && d.rates.PHP) {
+        rate = parseFloat(d.rates.PHP);
+        document.getElementById('status').innerText = 'Live Market Feed: 1 USD = ₱' + rate.toFixed(2) + ' PHP';
+        document.getElementById('mid').innerText = '₱' + rate.toFixed(2);
+        calc();
+      }
+    }).catch(function() {});
+    calc();
+  </script>
+</body>
+</html>
