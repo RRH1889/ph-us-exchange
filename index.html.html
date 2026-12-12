@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="Check your internet connection with NetCheck. Measure download speed, upload speed, ping and jitter with a simple, fast internet speed test.">
+<meta property="og:title" content="NetCheck — Internet Speed Test">
+<meta property="og:description" content="A clearer picture of your internet connection. Test download, upload, ping and jitter for free.">
+<title>NetCheck — Internet Speed Test</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#111a2b;--panel2:#0c1423;--line:#25334a;--text:#f4f7fc;--muted:#9aa9c0;--mint:#6cf0c2;--blue:#7aa8ff;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{height:76px;border-bottom:1px solid #ffffff12;background:#080d19eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.6px}.brandmark{width:35px;height:35px;border-radius:11px;background:linear-gradient(145deg,#8affd9,#35b995);display:grid;place-items:center;color:#06271e;font-size:21px;font-weight:900;box-shadow:0 5px 24px #56e8bd30}.navlinks{display:flex;align-items:center;gap:27px;color:#b3bfd1;font-size:13px}.navlinks a:hover{color:var(--mint)}.nav-cta{border:1px solid #ffffff26;padding:9px 15px;border-radius:9px;color:var(--text)!important}
+.hero{padding:76px 0 42px;text-align:center;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:650px;height:420px;left:50%;top:-260px;transform:translateX(-50%);background:#3acda32b;filter:blur(90px);pointer-events:none}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;border:1px solid #6cf0c233;background:#6cf0c20c;padding:7px 12px;border-radius:30px}.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}h1{font-size:clamp(38px,6vw,66px);line-height:1.05;letter-spacing:-3px;margin:20px 0 15px;font-weight:800}.gradient{background:linear-gradient(90deg,#fff 10%,#91f5d6 90%);color:transparent;background-clip:text}.hero p{max-width:610px;margin:0 auto;color:var(--muted);font-size:17px}
+main{padding-bottom:80px}.test-card{max-width:820px;margin:0 auto;background:linear-gradient(145deg,#16243a,#10192a 70%);border:1px solid #34445e;border-radius:25px;padding:30px;box-shadow:0 28px 90px #0006;position:relative}.card-top{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding-bottom:18px}.card-top strong{font-size:14px}.server{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.server i{width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.gauge-area{display:grid;place-items:center;padding:24px 0 18px}.gauge{width:260px;height:145px;position:relative;overflow:hidden}.gauge svg{width:100%;height:100%;overflow:visible}.track,.progress{fill:none;stroke-width:13;stroke-linecap:round}.track{stroke:#29364d}.progress{stroke:url(#ggrad);stroke-dasharray:345;stroke-dashoffset:345;transition:stroke-dashoffset .35s ease}.speed-read{position:absolute;bottom:0;text-align:center;width:100%}.speed-num{font-size:55px;line-height:1;font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums}.speed-label{font-size:12px;color:var(--muted);margin-top:7px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:5px 0 22px}.metric{background:#0a1220;border:1px solid #26344b;border-radius:14px;padding:15px 17px}.metric-head{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.metric-icon{color:var(--mint);font-size:15px}.metric-value{font-size:25px;font-weight:750;margin-top:6px;font-variant-numeric:tabular-nums}.metric-value small{font-size:11px;color:var(--muted);font-weight:500;margin-left:3px}
+.actions{display:flex;gap:12px}.start{border:0;border-radius:12px;background:var(--mint);color:#06271e;font:800 15px inherit;padding:15px 22px;cursor:pointer;flex:1;box-shadow:0 8px 25px #6cf0c222;transition:.2s}.start:hover{transform:translateY(-2px);filter:brightness(1.05)}.start:disabled{opacity:.6;cursor:wait;transform:none}.status{text-align:center;color:var(--muted);font-size:12px;min-height:22px;margin:14px 0 0}.fineprint{text-align:center;color:#77869e;font-size:11px;margin:15px auto 0;max-width:690px}
+.section{padding:65px 0}.section-head{text-align:center;margin-bottom:30px}.section-head h2{font-size:clamp(27px,4vw,38px);letter-spacing:-1.3px;margin:0 0 8px}.section-head p{color:var(--muted);margin:0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{border:1px solid var(--line);background:linear-gradient(145deg,#111b2c,#0d1524);border-radius:17px;padding:23px}.feature-icon{width:40px;height:40px;border-radius:12px;background:#6cf0c215;color:var(--mint);display:grid;place-items:center;font-size:19px;margin-bottom:16px}.feature h3{font-size:16px;margin:0 0 7px}.feature p{font-size:13px;color:var(--muted);margin:0}
+.faq{max-width:760px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:17px 2px}.faq summary{cursor:pointer;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:15px}.faq summary:after{content:"+";color:var(--mint);font-size:20px}.faq details[open] summary:after{content:"−"}.faq p{color:var(--muted);font-size:14px;margin:12px 25px 0 0}
+footer{border-top:1px solid var(--line);padding:27px 0;color:#8190a8;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot b{color:#dce5f2}
+@media(max-width:650px){.wrap{width:min(100% - 28px,var(--max))}.navlinks a:not(.nav-cta){display:none}.hero{padding:56px 0 30px}h1{letter-spacing:-1.8px}.test-card{padding:19px;border-radius:19px}.metrics{gap:7px}.metric{padding:12px 9px}.metric-value{font-size:21px}.metric-head{font-size:10px;gap:5px}.gauge{transform:scale(.9);margin:-5px 0}.features{grid-template-columns:1fr}.section{padding:48px 0}.card-top{align-items:flex-start;flex-direction:column;gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#" aria-label="NetCheck home"><span class="brandmark">↯</span>NetCheck</a>
+<nav class="navlinks" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#faq">FAQ</a><a class="nav-cta" href="#test">Run a test&nbsp; ↗</a></nav>
+</div></header>
+<div class="hero wrap">
+<div class="eyebrow"><span class="dot"></span> Free internet speed test</div>
+<h1>Know your internet.<br><span class="gradient">No guesswork.</span></h1>
+<p>Check your connection in seconds. See your download speed, upload speed, ping and jitter in one simple test.</p>
+</div>
+<main>
+<section class="wrap" id="test" aria-label="Internet speed test">
+<div class="test-card">
+<div class="card-top"><strong>Your connection performance</strong><span class="server"><i></i> Test powered by Cloudflare</span></div>
+<div class="gauge-area">
+<div class="gauge">
+<svg viewBox="0 0 260 150" role="img" aria-label="Speed meter">
+<defs><linearGradient id="ggrad"><stop stop-color="#6cf0c2"/><stop offset="100%" stop-color="#7aa8ff"/></linearGradient></defs>
+<path class="track" d="M 24 130 A 106 106 0 0 1 236 130"/>
+<path class="progress" id="arc" d="M 24 130 A 106 106 0 0 1 236 130"/>
+</svg>
+<div class="speed-read"><div class="speed-num" id="mainValue">—</div><div class="speed-label" id="mainLabel">Mbps · download</div></div>
+</div>
+</div>
+<div class="metrics">
+<div class="metric"><div class="metric-head"><span class="metric-icon">◷</span> Ping</div><div class="metric-value" id="ping">—<small>ms</small></div></div>
+<div class="metric"><div class="metric-head"><span class="metric-icon">≈</span> Jitter</div><div class="metric-value" id="jitter">—<small>ms</small></div></div>
+<div class="metric"><div class="metric-head"><span class="metric-icon">↑</span> Upload</div><div class="metric-value" id="upload">—<small>Mbps</small></div></div>
+</div>
+<div class="actions"><button class="start" id="start">Start speed test&nbsp; →</button></div>
+<p class="status" id="status" role="status" aria-live="polite">Ready when you are. Press start to test your connection.</p>
+<p class="fineprint">For a more accurate result, close other downloads and connect directly to your router if possible. Results can vary with Wi-Fi, device performance and network traffic.</p>
+</div>
+</section>
+<section class="section wrap" id="how-it-works">
+<div class="section-head"><h2>Everything you need to know</h2><p>Understand the numbers behind your connection.</p></div>
+<div class="features">
+<article class="feature"><div class="feature-icon">↓</div><h3>Download speed</h3><p>How quickly your device receives data. Higher speeds help with streaming, browsing and downloading files.</p></article>
+<article class="feature"><div class="feature-icon">↑</div><h3>Upload speed</h3><p>How quickly your device sends data. Important for video calls, cloud backups and sharing large files.</p></article>
+<article class="feature"><div class="feature-icon">◷</div><h3>Ping &amp; jitter</h3><p>Ping measures response time. Jitter measures variation in that response time. Lower values generally feel more responsive.</p></article>
+</div>
+</section>
+<section class="section wrap" id="faq">
+<div class="section-head"><h2>Frequently asked questions</h2><p>A few quick answers about your speed test.</p></div>
+<div class="faq">
+<details><summary>How does the speed test work?</summary><p>NetCheck transfers test data between your browser and Cloudflare's speed test endpoint, then estimates throughput from the transfer time. Latency samples are measured separately.</p></details>
+<details><summary>What is a good internet speed?</summary><p>It depends on how many people and devices share your connection. Video streaming, online gaming, video calls and large downloads have different needs. Compare your result with the speed promised by your internet provider.</p></details>
+<details><summary>Why do my results change?</summary><p>Wi-Fi signal strength, distance from your router, network congestion, device limits and the test route can all affect results. Try a few tests at different times.</p></details>
+<details><summary>Does this test replace my internet provider's test?</summary><p>No. This is an independent browser-based estimate. Your provider may use a different test server or method, so results may differ.</p></details>
+</div>
+</section>
+</main>
+<footer><div class="wrap foot"><span><b>NetCheck</b> · A simple way to check your connection.</span><span>Independent speed test · Results are estimates</span></div></footer>
+<script>
+const el=id=>document.getElementById(id);
+const fmt=n=>Number.isFinite(n)?n.toFixed(1):"—";
+const downUrl=n=>`https://speed.cloudflare.com/__down?bytes=${n}&t=${Math.random()}`;
+const uploadUrl="https://speed.cloudflare.com/__up";
+async function transfer(url,options={}) {
+ const started=performance.now();
+ const response=await fetch(url,{...options,cache:"no-store"});
+ if(!response.ok) throw new Error("Test server error");
+ if(options.method==="POST") await response.text(); else await response.arrayBuffer();
+ return performance.now()-started;
+}
+async function latency(){
+ const samples=[];
+ for(let i=0;i<5;i++) samples.push(await transfer(downUrl(1000)));
+ const avg=samples.reduce((a,b)=>a+b,0)/samples.length;
+ const jitter=samples.slice(1).reduce((a,b,i)=>a+Math.abs(b-samples[i]),0)/(samples.length-1);
+ return {ping:avg,jitter};
+}
+async function throughput(bytes,isUpload=false){
+ const body=isUpload?new Blob([new Uint8Array(bytes)]):undefined;
+ const start=performance.now();
+ await transfer(isUpload?uploadUrl:downUrl(bytes),isUpload?{method:"POST",body,headers:{"Content-Type":"application/octet-stream"}}:{});
+ return bytes*8/((performance.now()-start)/1000)/1e6;
+}
+function setArc(mbps){
+ const ratio=Math.min(1,Math.max(0,Math.log10(Math.max(mbps,1))/2.5));
+ el("arc").style.strokeDashoffset=345-(345*ratio);
+}
+el("start").addEventListener("click",async()=>{
+ const button=el("start");button.disabled=true;button.textContent="Testing your connection…";
+ ["ping","jitter","upload"].forEach(id=>el(id).innerHTML='—<small>'+({ping:"ms",jitter:"ms",upload:"Mbps"}[id])+'</small>');
+ el("mainValue").textContent="…";el("mainLabel").textContent="Testing connection";el("arc").style.strokeDashoffset=345;
+ try{
+  el("status").textContent="Measuring ping and jitter…";
+  const l=await latency();
+  el("ping").innerHTML=fmt(l.ping)+'<small>ms</small>';el("jitter").innerHTML=fmt(l.jitter)+'<small>ms</small>';
+  el("status").textContent="Measuring download speed…";
+  const d=await throughput(20_000_000);
+  el("mainValue").textContent=fmt(d);el("mainLabel").textContent="Mbps · download";setArc(d);
+  el("status").textContent="Measuring upload speed…";
+  const u=await throughput(6_000_000,true);
+  el("upload").innerHTML=fmt(u)+'<small>Mbps</small>';
+  el("status").textContent="Test complete. Run it again to compare results.";
+ }catch(err){
+  el("mainValue").textContent="—";el("mainLabel").textContent="Mbps · download";
+  el("status").textContent="The test couldn't finish. Check your connection, disable content blockers for this page, and try again.";
+ }finally{button.disabled=false;button.textContent="Run test again  →";}
+});
+</script>
+</body>
+</html>
