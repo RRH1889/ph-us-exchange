@@ -137,12 +137,12 @@
         const rate = rates.ours.buy;
         const totalPhp = Math.max(0, (amount * rate) - feePhp);
         document.getElementById('resultOutput').innerText = '₱' + totalPhp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        document.getElementById('rateApplied').innerText = `1 USD = ${rate.toFixed(2)} PHP`;
+        document.getElementById('rateApplied').innerText = '1 USD = ' + rate.toFixed(2) + ' PHP';
       } else {
         const rate = rates.ours.sell;
         const totalUsd = Math.max(0, amount - feePhp) / rate;
         document.getElementById('resultOutput').innerText = '$' + totalUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        document.getElementById('rateApplied').innerText = `1 USD = ${rate.toFixed(2)} PHP`;
+        document.getElementById('rateApplied').innerText = '1 USD = ' + rate.toFixed(2) + ' PHP';
       }
       renderTable(amount);
     }
@@ -150,10 +150,13 @@
     function renderTable(amount) {
       const tbody = document.getElementById('comparisonBody');
       tbody.innerHTML = '';
-      Object.entries(rates).forEach(([key, p]) => {
+      Object.entries(rates).forEach(function(entry) {
+        const key = entry[0];
+        const p = entry[1];
         const rate = mode === 'USD_TO_PHP' ? p.buy : p.sell;
-        const feeText = p.feeUsd > 0 ? `$${p.feeUsd.toFixed(2)}` : '₱0.00';
+        const feeText = p.feeUsd > 0 ? '$' + p.feeUsd.toFixed(2) : '₱0.00';
         const payoutText = mode === 'USD_TO_PHP'
           ? '₱' + (Math.max(0, amount - p.feeUsd) * rate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
           : '$' + Math.max(0, (amount / rate) - p.feeUsd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const rowClass = key === 'ours' ? 'bg-blue-50 font-semibold text-blue-950' : '';
+
+        const tr = document.createElement('tr');
