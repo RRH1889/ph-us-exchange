@@ -121,6 +121,98 @@
       document.getElementById('rows').innerHTML = html;
     }
     loadRate();
+   <script>
+    var liveRate = 58.50;
+    async function loadRate() {
+      try {
+        var host = 'open' + '.er-api' + '.com';
+        var api = ['https:/', host, 'v6', 'latest', 'USD'].join('/');
+        var res = await fetch(api);
+        var json = await res.json();
+        if (json && json.rates && json.rates.PHP) {
+          liveRate = json.rates.PHP;
+          document.getElementById('midRate').innerText = '1 USD = ₱' + liveRate.toFixed(2);
+          document.getElementById('updated').innerText = 'Live market feed active';
+        }
+      } catch (e) {
+        document.getElementById('midRate').innerText = '1 USD = ₱' + liveRate.toFixed(2);
+        document.getElementById('updated').innerText = 'Reference rate';
+      }
+      calc();
+    }
+    function calc() {
+      var amt = parseFloat(document.getElementById('usd').value) || 0;
+      var list = new Array(
+        { n: 'Wise', d: 'Mid-market rate • BDO, BPI, GCash, Maya', s: 0, f: 6.50, u: ['https:/', 'wise' + '.com'].join('/'), t: 'Send via Wise' },
+        { n: 'Remitly', d: 'Bank deposit, GCash, or cash pickup', s: 0.35, f: 0, u: ['https:/', 'remitly' + '.com'].join('/'), t: 'Send via Remitly' },
+        { n: 'Western Union', d: 'Online to PH banks or cash pickup', s: 0.55, f: 2.99, u: ['https:/', 'westernunion' + '.com'].join('/'), t: 'Send via WU' },
+        { n: 'US Bank Wire', d: 'High wire fee + bank FX markup', s: 1.65, f: 35.00, u: '#', t: 'Reference' }
+      );
+      var html = '';
+      for (var i = 0; i < list.length; i++) {
+        var p = list.at(i);
+        var rate = Math.max(0, liveRate - p.s);
+        var netUsd = Math.max(0, amt - p.f);
+        var php = netUsd * rate;
+        var isBest = i === 0;
+        html += '<tr class="' + (isBest ? 'best' : '') + '">';
+        html += '<td><strong>' + p.n + '</strong>' + (isBest ? '<span class="badge">TOP RATE</span>' : '') + '<br><span style="font-size:12px;color:#64748b;">' + p.d + '</span></td>';
+        html += '<td>₱' + rate.toFixed(2) + '</td>';
+        html += '<td>$' + p.f.toFixed(2) + '</td>';
+        html += '<td><strong>₱' + php.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></td>';
+        html += '<td>' + (p.u === '#' ? '<span style="color:#64748b;font-size:12px;">Reference</span>' : '<a class="btn" href="' + p.u + '" target="_blank" rel="noopener">' + p.t + '</a>') + '</td>';
+        html += '</tr>';
+      }
+      document.getElementById('rows').innerHTML = html;
+    }
+    loadRate();
+  <script>
+    var liveRate = 58.50;
+    async function loadRate() {
+      try {
+        var host = 'open' + '.er-api' + '.com';
+        var api = ['https:/', host, 'v6', 'latest', 'USD'].join('/');
+        var res = await fetch(api);
+        var json = await res.json();
+        if (json && json.rates && json.rates.PHP) {
+          liveRate = json.rates.PHP;
+          document.getElementById('midRate').innerText = '1 USD = ₱' + liveRate.toFixed(2);
+          document.getElementById('updated').innerText = 'Live market feed active';
+        }
+      } catch (e) {
+        document.getElementById('midRate').innerText = '1 USD = ₱' + liveRate.toFixed(2);
+        document.getElementById('updated').innerText = 'Reference rate';
+      }
+      calc();
+    }
+    function calc() {
+      var amt = parseFloat(document.getElementById('usd').value) || 0;
+      var list = new Array(
+        { n: 'Wise', d: 'Mid-market rate • BDO, BPI, GCash, Maya', s: 0, f: 6.50, u: ['https:/', 'wise' + '.com'].join('/'), t: 'Send via Wise' },
+        { n: 'Remitly', d: 'Bank deposit, GCash, or cash pickup', s: 0.35, f: 0, u: ['https:/', 'remitly' + '.com'].join('/'), t: 'Send via Remitly' },
+        { n: 'Western Union', d: 'Online to PH banks or cash pickup', s: 0.55, f: 2.99, u: ['https:/', 'westernunion' + '.com'].join('/'), t: 'Send via WU' },
+        { n: 'US Bank Wire', d: 'High wire fee + bank FX markup', s: 1.65, f: 35.00, u: '#', t: 'Reference' }
+      );
+      var html = '';
+      for (var i = 0; i < list.length; i++) {
+        var p = list.at(i);
+        var rate = Math.max(0, liveRate - p.s);
+        var netUsd = Math.max(0, amt - p.f);
+        var php = netUsd * rate;
+        var isBest = i === 0;
+        html += '<tr class="' + (isBest ? 'best' : '') + '">';
+        html += '<td><strong>' + p.n + '</strong>' + (isBest ? '<span class="badge">TOP RATE</span>' : '') + '<br><span style="font-size:12px;color:#64748b;">' + p.d + '</span></td>';
+        html += '<td>₱' + rate.toFixed(2) + '</td>';
+        html += '<td>$' + p.f.toFixed(2) + '</td>';
+        html += '<td><strong>₱' + php.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></td>';
+        html += '<td>' + (p.u === '#' ? '<span style="color:#64748b;font-size:12px;">Reference</span>' : '<a class="btn" href="' + p.u + '" target="_blank" rel="noopener">' + p.t + '</a>') + '</td>';
+        html += '</tr>';
+      }
+      document.getElementById('rows').innerHTML = html;
+    }
+    loadRate();
   </script>
 </body>
 </html>
+
+
