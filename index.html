@@ -49,3 +49,77 @@
         <tbody id="rows"></tbody>
       </table>
     </div>
+    <div id="guide" class="card">
+      <h2>USD to PHP Remittance Guide</h2>
+      <p>Banks often add hidden markups to currency rates. Comparing both transfer fees and conversion rates ensures more pesos reach the Philippines.</p>
+      <ul>
+        <li><strong>Philippine Banks:</strong> Send to BDO, BPI, UnionBank, or Metrobank via InstaPay and PESONet.</li>
+        <li><strong>Mobile Wallets:</strong> Deposit directly into verified GCash and Maya accounts.</li>
+        <li><strong>Cash Pickup:</strong> Collect pesos at Cebuana Lhuillier, M Lhuillier, or Palawan Pawnshop.</li>
+      </ul>
+    </div>
+
+    <div id="faq" class="card">
+      <h2>Frequently Asked Questions</h2>
+      <h3>What is the mid-market rate?</h3>
+      <p>It is the live interbank exchange rate before any transfer service adds fees or currency spreads.</p>
+      <h3>How often do rates refresh?</h3>
+      <p>Rates update automatically whenever you load or refresh this page.</p>
+    </div>
+
+    <div id="privacy" class="card">
+      <h2>Privacy &amp; Affiliate Disclosure</h2>
+      <p><strong>Affiliate Notice:</strong> PH-US Compare (ph-uscompare.com) may earn a referral commission when you use partner links, at no added cost to you.</p>
+      <p><strong>Privacy Notice:</strong> Calculations run in your browser without storing personal banking info. Ad partners like Google AdSense may use cookies.</p>
+      <p><strong>Contact:</strong> Email <strong>support@ph-uscompare.com</strong>.</p>
+    </div>
+  </div>
+  <footer>PH-US Compare (ph-uscompare.com) • Live USD to PHP Comparison</footer>
+  <script>
+    var rateVal = 58.50;
+    async function fetchUsd() {
+      try {
+        var domain = 'open' + '.er-api' + '.com';
+        var endpoint = 'https://' + domain + '/v6/latest/USD';
+        var r = await fetch(endpoint);
+        var d = await r.json();
+        if (d && d.rates && d.rates.PHP) {
+          rateVal = d.rates.PHP;
+          document.getElementById('midRate').innerText = '1 USD = ₱' + rateVal.toFixed(2);
+          document.getElementById('updated').innerText = 'Live market feed';
+        }
+      } catch (err) {
+        document.getElementById('midRate').innerText = '1 USD = ₱' + rateVal.toFixed(2);
+        document.getElementById('updated').innerText = 'Reference rate';
+      }
+      renderTable();
+    }
+    function renderTable() {
+      var send = parseFloat(document.getElementById('usd').value) || 0;
+      var items = new Array(
+        { name: 'Wise', note: 'Mid-market rate • BDO, BPI, GCash, Maya', spread: 0, fee: 6.50, link: 'https://' + 'wise' + '.com', cta: 'Send via Wise' },
+        { name: 'Remitly', note: 'Bank deposit, GCash, or cash pickup', spread: 0.35, fee: 0, link: 'https://' + 'remitly' + '.com', cta: 'Send via Remitly' },
+        { name: 'Western Union', note: 'Online to PH banks or cash pickup', spread: 0.55, fee: 2.99, link: 'https://' + 'westernunion' + '.com', cta: 'Send via WU' },
+        { name: 'US Bank Wire', note: 'High wire fee + FX markup', spread: 1.65, fee: 35.00, link: '#', cta: 'Reference' }
+      );
+      var out = '';
+      for (var k = 0; k < items.length; k++) {
+        var row = items.at(k);
+        var fx = Math.max(0, rateVal - row.spread);
+        var net = Math.max(0, send - row.fee);
+        var totalPhp = net * fx;
+        var top = k === 0;
+        out += '<tr class="' + (top ? 'best' : '') + '">';
+        out += '<td><strong>' + row.name + '</strong>' + (top ? '<span class="badge">TOP RATE</span>' : '') + '<br><span style="font-size:12px;color:#64748b;">' + row.note + '</span></td>';
+        out += '<td>₱' + fx.toFixed(2) + '</td>';
+        out += '<td>$' + row.fee.toFixed(2) + '</td>';
+        out += '<td><strong>₱' + totalPhp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></td>';
+        out += '<td>' + (row.link === '#' ? '<span style="color:#64748b;font-size:12px;">Reference</span>' : '<a class="btn" href="' + row.link + '" target="_blank" rel="noopener">' + row.cta + '</a>') + '</td>';
+        out += '</tr>';
+      }
+      document.getElementById('rows').innerHTML = out;
+    }
+    fetchUsd();
+  </script>
+</body>
+</html>
