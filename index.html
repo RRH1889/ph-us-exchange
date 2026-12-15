@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PH-US Money Exchange | Live USD to PHP Transfer Rate Comparison</title>
+  <title>PH-US Compare | Live USD to PHP Transfer Rate Comparison</title>
   <meta name="description" content="Compare real-time USD to PHP exchange rates and transfer fees across Wise, Remitly, Western Union, and Philippine banks (BDO, BPI, GCash, Maya)." />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -31,7 +31,7 @@
 </head>
 <body>
   <header>
-    <div class="logo">PH-US <span>Money Exchange</span></div>
+    <div class="logo">PH-US <span>Compare</span></div>
     <nav><a href="#guide">Transfer Guide</a><a href="#faq">FAQ</a><a href="#privacy">Privacy &amp; Disclosure</a></nav>
   </header>
   <div class="wrap">
@@ -50,32 +50,32 @@
       </table>
     </div>
     <div id="guide" class="card">
-      <h2>How to Get the Best USD to PHP Exchange Rate</h2>
-      <p>When sending money from the United States to the Philippines, traditional banks often hide a 2% to 4% markup inside the exchange rate. Comparing both the transfer fee and the actual PHP rate ensures your family or Philippine bank account receives the maximum pesos.</p>
-      <h3>Popular Ways to Receive USD in the Philippines</h3>
+      <h2>Sending USD to the Philippines: What to Watch</h2>
+      <p>Banks often build hidden markups into their exchange rates. Checking both the transfer fee and the PHP conversion rate helps you keep more money on every transfer.</p>
+      <h3>Payout Methods in the Philippines</h3>
       <ul>
-        <li><strong>Direct Bank Deposit (BDO, BPI, UnionBank, Metrobank):</strong> Online transfer services deposit PHP directly into local accounts via InstaPay or PESONet, often within minutes to 1 business day.</li>
-        <li><strong>Mobile Wallets (GCash &amp; Maya):</strong> Both Wise and Remitly support direct transfers into verified GCash and Maya accounts for fast everyday spending.</li>
-        <li><strong>Cash Pickup Locations:</strong> Remitly and Western Union offer instant cash pickup at Cebuana Lhuillier, M Lhuillier, Palawan Pawnshop, and SM branches nationwide.</li>
+        <li><strong>Local Bank Accounts:</strong> Send directly to BDO, BPI, UnionBank, or Metrobank via InstaPay and PESONet.</li>
+        <li><strong>E-Wallets:</strong> Transfer straight into verified GCash and Maya wallets for quick mobile access.</li>
+        <li><strong>Cash Pickup:</strong> Collect pesos in person at Cebuana Lhuillier, M Lhuillier, or Palawan Pawnshop branches.</li>
       </ul>
     </div>
 
     <div id="faq" class="card">
-      <h2>Frequently Asked Questions</h2>
-      <h3>What is the mid-market exchange rate?</h3>
-      <p>The mid-market rate is the real interbank exchange rate between the US Dollar and Philippine Peso before any bank or remittance provider adds a currency markup.</p>
-      <h3>How often are the rates updated?</h3>
-      <p>PH-US Money Exchange fetches live USD-to-PHP market data automatically whenever you load or refresh the page.</p>
+      <h2>Common Questions</h2>
+      <h3>What is the mid-market rate?</h3>
+      <p>It is the real interbank exchange rate between USD and PHP before any provider adds a fee or currency spread.</p>
+      <h3>When do rates update?</h3>
+      <p>PH-US Compare pulls fresh USD-to-PHP market data automatically each time you open or refresh the page.</p>
     </div>
 
     <div id="privacy" class="card">
-      <h2>Privacy Policy &amp; Affiliate Disclosure</h2>
-      <p><strong>Affiliate Disclosure:</strong> PH-US Money Exchange (ph-us-moneyexchange.com) is an independent rate comparison tool. We may earn a referral commission when you click partner links and complete a transfer, at zero extra cost to you.</p>
-      <p><strong>Privacy Policy:</strong> Your transfer calculations run locally in your web browser without collecting personal banking details. Third-party analytics or advertising partners (such as Google AdSense) may use cookies to serve relevant content.</p>
-      <p><strong>Contact:</strong> For questions or rate feedback, email <strong>support@ph-us-moneyexchange.com</strong>.</p>
+      <h2>Privacy &amp; Affiliate Disclosure</h2>
+      <p><strong>Disclosure:</strong> PH-US Compare (ph-uscompare.com) compares transfer rates independently and may earn a referral fee when you use partner links, at no extra cost to you.</p>
+      <p><strong>Privacy:</strong> Calculations stay inside your browser without storing personal financial info. Advertising partners like Google AdSense may use cookies.</p>
+      <p><strong>Contact:</strong> Reach us at <strong>support@ph-uscompare.com</strong>.</p>
     </div>
   </div>
-  <footer>PH-US Money Exchange (ph-us-moneyexchange.com) • Live USD to PHP Comparison • All Rights Reserved</footer>
+  <footer>PH-US Compare (ph-uscompare.com) • Live USD to PHP Comparison • All Rights Reserved</footer>
   <script>
     var liveRate = 58.50;
     async function loadRate() {
@@ -90,19 +90,19 @@
         }
       } catch (e) {
         document.getElementById('midRate').innerText = '1 USD = ₱' + liveRate.toFixed(2);
-        document.getElementById('updated').innerText = 'Estimated reference rate';
+        document.getElementById('updated').innerText = 'Reference rate';
       }
       calc();
     }
     function calc() {
       var amt = parseFloat(document.getElementById('usd').value) || 0;
       var h = 'https://';
-      var list = [
+      var list = new Array(
         { n: 'Wise', d: 'Mid-market rate • BDO, BPI, GCash, Maya', s: 0, f: 6.50, u: h + 'wise' + '.com', t: 'Send via Wise' },
         { n: 'Remitly', d: 'Bank deposit, GCash, or cash pickup', s: 0.35, f: 0, u: h + 'remitly' + '.com', t: 'Send via Remitly' },
         { n: 'Western Union', d: 'Online to PH banks or cash pickup', s: 0.55, f: 2.99, u: h + 'westernunion' + '.com', t: 'Send via WU' },
-        { n: 'Traditional US Bank Wire', d: 'High wire fee + bank FX markup', s: 1.65, f: 35.00, u: '#', t: 'Bank Reference' }
-      ];
+        { n: 'US Bank Wire', d: 'High wire fee + bank FX markup', s: 1.65, f: 35.00, u: '#', t: 'Reference' }
+      );
       var html = '';
       for (var i = 0; i < list.length; i++) {
         var p = list.at(i);
