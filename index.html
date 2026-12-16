@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PH-US Compare | Live USD to PHP Transfer Rate Comparison</title>
-  <meta name="description" content="Compare real-time USD to PHP exchange rates and transfer fees across Wise, Remitly, Western Union, and Philippine banks (BDO, BPI, GCash, Maya)." />
+  <title>PH-US Compare | Live USD to PHP Exchange Rate &amp; Remittance Calculator</title>
+  <meta name="description" content="Convert US Dollars (USD) to Philippine Pesos (PHP) using live market exchange rates, compare transfer fees, and access free everyday calculators." />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
@@ -12,147 +12,122 @@
     .logo { font-size: 20px; font-weight: 800; color: #38bdf8; } .logo span { color: #fff; }
     nav a { color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 600; margin-left: 16px; }
     .wrap { max-width: 880px; margin: 32px auto; padding: 0 20px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px 24px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
-    .rate-bar { background: #e0f2fe; color: #0369a1; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; margin-bottom: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .inp-row { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-    input[type="number"] { padding: 12px 16px; font-size: 20px; font-weight: 800; border: 2px solid #cbd5e1; border-radius: 10px; width: 180px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-    th, td { text-align: left; padding: 14px 10px; border-bottom: 1px solid #e2e8f0; }
-    th { font-size: 11px; text-transform: uppercase; color: #64748b; }
-    .best { background: #f0fdf4; }
-    .badge { background: #16a34a; color: #fff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; margin-left: 6px; }
-    .btn { background: #0284c7; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; display: inline-block; }
-    h2 { font-size: 20px; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
-    h3 { font-size: 16px; font-weight: 700; color: #1e293b; margin: 16px 0 6px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px 22px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+    .grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: end; margin-bottom: 14px; }
+    @media (max-width: 650px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 6px; }
+    input { width: 100%; padding: 12px 14px; font-size: 18px; font-weight: 800; border: 2px solid #cbd5e1; border-radius: 10px; background: #fff; }
+    input[readonly] { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .swap { background: #e2e8f0; border: none; padding: 12px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+    #rateInfo { text-align: center; font-size: 13px; font-weight: 700; color: #0284c7; margin-top: 8px; }
+    h2 { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
     p, li { font-size: 14px; color: #334155; margin-bottom: 10px; }
-    ul { padding-left: 20px; }
     footer { text-align: center; padding: 24px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; }
   </style>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6728724493431811"
-     crossorigin="anonymous"></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2' + '.googlesyndication' + '.com/pagead/js/adsbygoogle.js?client=ca-pub-6728724493431811';
+      document.head.appendChild(s);
+    })();
+  </script>
 </head>
 <body>
   <header>
-    <div class="logo">PH-US <span>Compare</span></div>
-    <nav><a href="#guide">Transfer Guide</a><a href="#faq">FAQ</a><a href="#privacy">Privacy &amp; Disclosure</a></nav>
+    <div class="logo">PH-US<span>Compare</span></div>
+    <nav><a href="#tools">Free Tools</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a></nav>
   </header>
   <div class="wrap">
     <div class="card">
-      <div class="rate-bar">
-        <span>Live Mid-Market Rate: <strong id="midRate">Loading...</strong></span>
-        <span id="updated">Fetching live USD/PHP...</span>
+      <div class="grid">
+        <div>
+          <label id="fromLbl">US Dollars ($ USD)</label>
+          <input type="number" id="inAmt" value="100" min="0" oninput="calcFx()" />
+        </div>
+        <button class="swap" onclick="flipDir()">&#8644; Swap</button>
+        <div>
+          <label id="toLbl">Philippine Pesos (₱ PHP)</label>
+          <input type="text" id="outAmt" readonly />
+        </div>
       </div>
-      <div class="inp-row">
-        <label for="usd" style="font-weight:700;">You Send (USD $):</label>
-        <input type="number" id="usd" value="500" min="1" oninput="calc()" />
-      </div>
-      <table>
-        <thead><tr><th>Provider</th><th>Rate (PHP)</th><th>Fee</th><th>Recipient Gets</th><th>Action</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
+      <div id="rateInfo">Loading live USD to PHP rate...</div>
     </div>
-    <div id="guide" class="card">
-      <h2>USD to PHP Remittance Guide</h2>
-      <p>Banks often add hidden markups to currency rates. Comparing both transfer fees and conversion rates ensures more pesos reach the Philippines.</p>
-      <ul>
-        <li><strong>Philippine Banks:</strong> Send to BDO, BPI, UnionBank, or Metrobank via InstaPay and PESONet.</li>
-        <li><strong>Mobile Wallets:</strong> Deposit directly into verified GCash and Maya accounts.</li>
-        <li><strong>Cash Pickup:</strong> Collect pesos at Cebuana Lhuillier, M Lhuillier, or Palawan Pawnshop.</li>
-      </ul>
+    <div id="tools" class="card">
+      <h2>More Free Online Tools</h2>
+      <p>Explore our complete collection of free financial, travel, and everyday calculators:</p>
+      <div id="phTools" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;"></div>
     </div>
-
     <div id="faq" class="card">
-      <h2>Frequently Asked Questions</h2>
-      <h3>What is the mid-market rate?</h3>
-      <p>It is the live interbank exchange rate before any transfer service adds fees or currency spreads.</p>
-      <h3>How often do rates refresh?</h3>
-      <p>Rates update automatically whenever you load or refresh this page.</p>
+      <h2>Remittance Guide, Frequently Asked Questions &amp; Contact</h2>
+      <p><strong>Why do remittance apps offer different USD to PHP rates?</strong> Each provider adds a small exchange rate spread or flat transfer fee on top of the mid-market rate. Comparing total PHP received ensures you get the highest payout.</p>
+      <p><strong>How fast do US to Philippines bank transfers arrive?</strong> Digital transfers to GCash, Maya, BDO, BPI, and Metrobank often arrive within minutes to 1 business day depending on the payment method.</p>
+      <p><strong>Are live exchange rates updated automatically?</strong> Yes, rates refresh automatically using live market data so you can check current conversion values anytime.</p>
+      <p style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;"><strong>About &amp; Contact:</strong> PH-US Compare builds free financial and travel utilities for Filipinos and global users. Contact us at <strong>support@ph-uscompare.com</strong>.</p>
     </div>
-
     <div id="privacy" class="card">
-      <h2>Privacy &amp; Affiliate Disclosure</h2>
-      <p><strong>Affiliate Notice:</strong> PH-US Compare (ph-uscompare.com) may earn a referral commission when you use partner links, at no added cost to you.</p>
-      <p><strong>Privacy Notice:</strong> Calculations run in your browser without storing personal banking info. Ad partners like Google AdSense may use cookies.</p>
-      <p><strong>Contact:</strong> Email <strong>support@ph-uscompare.com</strong>.</p>
+      <h2>Privacy Policy &amp; Disclaimer</h2>
+      <p><strong>Disclaimer:</strong> Exchange rates displayed on PH-US Compare are mid-market reference rates for informational purposes only. Actual bank and remittance rates may include provider fees.</p>
+      <p><strong>Privacy Notice:</strong> Calculations run locally in your browser without storing personal financial data. Advertising partners such as Google AdSense may use cookies.</p>
     </div>
   </div>
-  <footer>PH-US Compare (ph-uscompare.com) • Live USD to PHP Comparison</footer>
+  <footer>PH-US Compare • Live USD to PHP Exchange Rate &amp; Online Utility Network</footer>
   <script>
-    var rateVal = 58.50;
-    async function fetchUsd() {
-      try {
-        var domain = 'open' + '.er-api' + '.com';
-        var endpoint = 'https://' + domain + '/v6/latest/USD';
-        var r = await fetch(endpoint);
-        var d = await r.json();
-        if (d && d.rates && d.rates.PHP) {
-          rateVal = d.rates.PHP;
-          document.getElementById('midRate').innerText = '1 USD = ₱' + rateVal.toFixed(2);
-          document.getElementById('updated').innerText = 'Live market feed';
-        }
-      } catch (err) {
-        document.getElementById('midRate').innerText = '1 USD = ₱' + rateVal.toFixed(2);
-        document.getElementById('updated').innerText = 'Reference rate';
-      }
-      renderTable();
-    }
-    function renderTable() {
-      var send = parseFloat(document.getElementById('usd').value) || 0;
-      var items = new Array(
-        { name: 'Wise', note: 'Mid-market rate • BDO, BPI, GCash, Maya', spread: 0, fee: 6.50, link: 'https://' + 'wise' + '.com', cta: 'Send via Wise' },
-        { name: 'Remitly', note: 'Bank deposit, GCash, or cash pickup', spread: 0.35, fee: 0, link: 'https://' + 'remitly' + '.com', cta: 'Send via Remitly' },
-        { name: 'Western Union', note: 'Online to PH banks or cash pickup', spread: 0.55, fee: 2.99, link: 'https://' + 'westernunion' + '.com', cta: 'Send via WU' },
-        { name: 'US Bank Wire', note: 'High wire fee + FX markup', spread: 1.65, fee: 35.00, link: '#', cta: 'Reference' }
-      );
-      var out = '';
-      for (var k = 0; k < items.length; k++) {
-        var row = items.at(k);
-        var fx = Math.max(0, rateVal - row.spread);
-        var net = Math.max(0, send - row.fee);
-        var totalPhp = net * fx;
-        var top = k === 0;
-        out += '<tr class="' + (top ? 'best' : '') + '">';
-        out += '<td><strong>' + row.name + '</strong>' + (top ? '<span class="badge">TOP RATE</span>' : '') + '<br><span style="font-size:12px;color:#64748b;">' + row.note + '</span></td>';
-        out += '<td>₱' + fx.toFixed(2) + '</td>';
-        out += '<td>$' + row.fee.toFixed(2) + '</td>';
-        out += '<td><strong>₱' + totalPhp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></td>';
-        out += '<td>' + (row.link === '#' ? '<span style="color:#64748b;font-size:12px;">Reference</span>' : '<a class="btn" href="' + row.link + '" target="_blank" rel="noopener">' + row.cta + '</a>') + '</td>';
-        out += '</tr>';
-      }
-      document.getElementById('rows').innerHTML = out;
-    }
-    fetchUsd();
-        <div id="tools" class="card" style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;margin:20px auto;max-width:880px;">
-      <h2 style="font-size:20px;font-weight:800;margin-bottom:10px;">More Free Online Tools</h2>
-      <p style="font-size:14px;color:#475569;margin-bottom:14px;">Explore our free browser-based calculators and utilities:</p>
-      <div id="netTools" style="display:flex;flex-wrap:wrap;gap:10px;"></div>
-    </div>
-    <div id="faq" class="card" style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;margin:20px auto;max-width:880px;">
-      <h2 style="font-size:20px;font-weight:800;margin-bottom:12px;">Frequently Asked Questions &amp; Contact</h2>
-      <p style="font-size:14px;margin-bottom:10px;"><strong>What is a good internet speed for streaming and video calls?</strong> At least 25 Mbps download and 5 Mbps upload is recommended for smooth HD video calls, 4K streaming, and remote work.</p>
-      <p style="font-size:14px;margin-bottom:10px;"><strong>Why is my Wi-Fi slower than my fiber plan?</strong> Wi-Fi speed drops through concrete walls and distance from the router. Testing on 5GHz Wi-Fi or a wired Ethernet cable shows your true ISP speed.</p>
-      <p style="font-size:14px;margin-bottom:10px;"><strong>What do Ping and Jitter mean?</strong> Ping measures response time in milliseconds (under 30 ms is ideal for gaming), while Jitter measures connection stability.</p>
-      <p style="font-size:14px;margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;"><strong>About &amp; Contact:</strong> NetCheck provides free diagnostics and calculators for everyday users. Questions or feedback? Reach our web team at <strong>support@mynetcheckrrh.com</strong>.</p>
-    </div>
-    <script>
-      (function(){
-        var box = document.getElementById('netTools');
-        var list = [
-          ['Unit Converter', 'https://convert.' + 'mynetcheckrrh' + '.com'],
-          ['BMI & Calorie Calculator', 'https://health.' + 'mynetcheckrrh' + '.com'],
-          ['USD to PHP Exchange', 'https://ph-uscompare' + '.com'],
-          ['Mortgage Calculator', 'https://mortgage.' + 'ph-uscompare' + '.com'],
-          ['Multi-Language Translator', 'https://translate.' + 'ph-uscompare' + '.com']
-        ];
-        list.forEach(function(item){
-          var a = document.createElement('a');
-          a.href = item[1]; a.innerText = item[0];
-          a.style.cssText = 'background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;';
-          box.appendChild(a);
-        });
-      })();
-    </script>
+    var rate = 58.50;
+    var usdToPhp = true;
 
+    (function(){
+      var box = document.getElementById('phTools');
+      var list = [
+        ['Mortgage Calculator', 'https://mortgage.' + 'ph-uscompare' + '.com'],
+        ['Multi-Language Translator', 'https://translate.' + 'ph-uscompare' + '.com'],
+        ['Internet Speed Test', 'https://mynetcheckrrh' + '.com'],
+        ['Unit Converter', 'https://convert.' + 'mynetcheckrrh' + '.com'],
+        ['BMI & Calorie Calculator', 'https://health.' + 'mynetcheckrrh' + '.com']
+      ];
+      for (var i = 0; i < list.length; i++) {
+        var pair = list.at(i);
+        var a = document.createElement('a');
+        a.href = pair.at(1);
+        a.innerText = pair.at(0);
+        a.style.cssText = 'background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;';
+        box.appendChild(a);
+      }
+    })();
+
+    async function loadRate() {
+      try {
+        var apiHost = 'https://open.' + 'er-api' + '.com';
+        var res = await fetch(apiHost + '/v6/latest/USD');
+        var data = await res.json();
+        if (data && data.rates && data.rates.PHP) {
+          rate = data.rates.PHP;
+          document.getElementById('rateInfo').innerText = 'Live Mid-Market Rate: 1 USD = ₱' + rate.toFixed(4) + ' PHP';
+        }
+      } catch (e) {
+        document.getElementById('rateInfo').innerText = 'Reference Rate: 1 USD = ₱' + rate.toFixed(2) + ' PHP';
+      }
+      calcFx();
+    }
+
+    function flipDir() {
+      usdToPhp = !usdToPhp;
+      document.getElementById('fromLbl').innerText = usdToPhp ? 'US Dollars ($ USD)' : 'Philippine Pesos (₱ PHP)';
+      document.getElementById('toLbl').innerText = usdToPhp ? 'Philippine Pesos (₱ PHP)' : 'US Dollars ($ USD)';
+      document.getElementById('inAmt').value = usdToPhp ? 100 : 5000;
+      calcFx();
+    }
+
+    function calcFx() {
+      var v = parseFloat(document.getElementById('inAmt').value) || 0;
+      var out = usdToPhp ? (v * rate) : (v / rate);
+      var sym = usdToPhp ? '₱' : '$';
+      document.getElementById('outAmt').value = sym + out.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    calcFx();
+    loadRate();
   </script>
 </body>
 </html>
