@@ -122,6 +122,37 @@
       document.getElementById('rows').innerHTML = out;
     }
     fetchUsd();
+        <div id="tools" class="card" style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;margin:20px auto;max-width:880px;">
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:10px;">More Free Online Tools</h2>
+      <p style="font-size:14px;color:#475569;margin-bottom:14px;">Explore our free browser-based calculators and utilities:</p>
+      <div id="netTools" style="display:flex;flex-wrap:wrap;gap:10px;"></div>
+    </div>
+    <div id="faq" class="card" style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;margin:20px auto;max-width:880px;">
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:12px;">Frequently Asked Questions &amp; Contact</h2>
+      <p style="font-size:14px;margin-bottom:10px;"><strong>What is a good internet speed for streaming and video calls?</strong> At least 25 Mbps download and 5 Mbps upload is recommended for smooth HD video calls, 4K streaming, and remote work.</p>
+      <p style="font-size:14px;margin-bottom:10px;"><strong>Why is my Wi-Fi slower than my fiber plan?</strong> Wi-Fi speed drops through concrete walls and distance from the router. Testing on 5GHz Wi-Fi or a wired Ethernet cable shows your true ISP speed.</p>
+      <p style="font-size:14px;margin-bottom:10px;"><strong>What do Ping and Jitter mean?</strong> Ping measures response time in milliseconds (under 30 ms is ideal for gaming), while Jitter measures connection stability.</p>
+      <p style="font-size:14px;margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;"><strong>About &amp; Contact:</strong> NetCheck provides free diagnostics and calculators for everyday users. Questions or feedback? Reach our web team at <strong>support@mynetcheckrrh.com</strong>.</p>
+    </div>
+    <script>
+      (function(){
+        var box = document.getElementById('netTools');
+        var list = [
+          ['Unit Converter', 'https://convert.' + 'mynetcheckrrh' + '.com'],
+          ['BMI & Calorie Calculator', 'https://health.' + 'mynetcheckrrh' + '.com'],
+          ['USD to PHP Exchange', 'https://ph-uscompare' + '.com'],
+          ['Mortgage Calculator', 'https://mortgage.' + 'ph-uscompare' + '.com'],
+          ['Multi-Language Translator', 'https://translate.' + 'ph-uscompare' + '.com']
+        ];
+        list.forEach(function(item){
+          var a = document.createElement('a');
+          a.href = item[1]; a.innerText = item[0];
+          a.style.cssText = 'background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;';
+          box.appendChild(a);
+        });
+      })();
+    </script>
+
   </script>
 </body>
 </html>
