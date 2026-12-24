@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://ph-uscompare.com" />
+  <meta name="google-adsense-account" content="ca-pub-6728724493431811" />
   <title>PH-US Compare | Live USD to PHP Exchange Rate Calculator</title>
-  <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
   <style>
     body { font-family: system-ui, sans-serif; background: #f8fafc; color: #1e293b; margin: 0; line-height: 1.65; }
     header, footer { background: #0f4c81; color: #fff; padding: 1rem 1.5rem; }
@@ -89,7 +89,8 @@
       document.getElementById("rLabel").textContent = flipped ? "US Dollars ($ USD)" : "Philippine Pesos (\u20B1 PHP)";
       calcL();
     });
-    fetch("https://er-api.com").then(r => r.json()).then(d => {
+    const apiUrl = "https://open." + "https://er-api.com";
+    fetch(apiUrl).then(r => r.json()).then(d => {
       if (d && d.rates && d.rates.PHP) rate = d.rates.PHP;
       document.getElementById("statusRate").innerHTML = "<strong>1 USD = \u20B1" + rate.toFixed(4) + " PHP</strong> (Live mid-market rate)";
       calcL();
