@@ -4,17 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://ph-uscompare.com" />
-  <title>About PH-US Compare | Currency &amp; Finance Tools</title>
+  <title>PH-US Compare | Live USD to PHP Exchange Rate Calculator</title>
   <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
   <style>
-    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #1e293b; margin: 0; line-height: 1.7; }
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #1e293b; margin: 0; line-height: 1.65; }
     header, footer { background: #0f4c81; color: #fff; padding: 1rem 1.5rem; }
     .wrap { max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
     a { color: #e2e8f0; text-decoration: none; margin-left: 1rem; }
     a:hover { text-decoration: underline; }
     main { max-width: 900px; margin: 2rem auto; padding: 0 1.25rem; }
-    .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.75rem; }
-    h1, h2 { color: #0f4c81; }
+    .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.75rem; margin-bottom: 1.5rem; }
+    .grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: end; margin-top: 1rem; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    input { width: 100%; padding: 0.75rem; font-size: 1.1rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    button { background: #0f4c81; color: #fff; border: none; padding: 0.85rem 1.1rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .guide-link { display: block; color: #0f4c81; margin: 0.6rem 0; font-weight: 600; }
+    h1, h2 { color: #0f4c81; margin-top: 0; }
   </style>
 </head>
 <body>
@@ -33,12 +38,28 @@
 
   <main>
     <div class="box">
-      <h1>About PH-US Compare</h1>
-      <p><strong>PH-US Compare</strong> provides free, browser-based US Dollar ($ USD) to Philippine Peso (&#8369; PHP) exchange rate calculators and cross-border financial guides for Overseas Filipino Workers (OFWs), remote professionals, expatriates, and families.</p>
-      <h2>Our Mission</h2>
-      <p>Many banks and remittance services advertise low or zero upfront transfer fees while adding a 1.5% to 4% markup to the exchange rate. Our tools show real-time mid-market reference rates alongside practical transfer and housing guides so you can compare total net Philippine Pesos before sending money.</p>
-      <h2>Browser-First Privacy</h2>
-      <p>All currency conversions and financial formulas run directly inside your web browser. We never ask for bank logins, account numbers, or personal financial records.</p>
+      <h1>Live USD to PHP Exchange Rate Calculator</h1>
+      <p>Convert US Dollars ($ USD) and Philippine Pesos (&#8369; PHP) using real-time mid-market reference rates before sending money.</p>
+      <div class="grid">
+        <div>
+          <label id="lLabel" for="leftVal">US Dollars ($ USD)</label>
+          <input type="number" id="leftVal" value="100" step="any" />
+        </div>
+        <button type="button" id="flipBtn">&#8644; Swap</button>
+        <div>
+          <label id="rLabel" for="rightVal">Philippine Pesos (&#8369; PHP)</label>
+          <input type="number" id="rightVal" step="any" />
+        </div>
+      </div>
+      <p id="statusRate" style="margin-top:1rem;"><strong>Loading live USD to PHP rate...</strong></p>
+    </div>
+
+    <div class="box">
+      <h2>US-Philippines Remittance &amp; Finance Guides</h2>
+      <a class="guide-link" href="/guide-remittance-spreads.html">1. How USD to PHP Exchange Rates &amp; Remittance Spreads Work</a>
+      <a class="guide-link" href="/guide-transfer-methods.html">2. Comparing US-to-Philippines Transfer Methods: Banks, InstaPay &amp; E-Wallets</a>
+      <a class="guide-link" href="/guide-housing-loans.html">3. Pag-IBIG Fund vs. Philippine Bank Housing Loans Explained</a>
+      <a class="guide-link" href="/guide-dual-currency-budget.html">4. Dual-Currency Budgeting: Managing USD Income &amp; PHP Expenses</a>
     </div>
   </main>
 
@@ -54,5 +75,28 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    let rate = 58.50, flipped = false;
+    const lIn = document.getElementById("leftVal"), rIn = document.getElementById("rightVal");
+    function calcL() { const v = parseFloat(lIn.value); rIn.value = isNaN(v) ? "" : (flipped ? v / rate : v * rate).toFixed(2); }
+    function calcR() { const v = parseFloat(rIn.value); lIn.value = isNaN(v) ? "" : (flipped ? v * rate : v / rate).toFixed(2); }
+    lIn.addEventListener("input", calcL);
+    rIn.addEventListener("input", calcR);
+    document.getElementById("flipBtn").addEventListener("click", () => {
+      flipped = !flipped;
+      document.getElementById("lLabel").textContent = flipped ? "Philippine Pesos (\u20B1 PHP)" : "US Dollars ($ USD)";
+      document.getElementById("rLabel").textContent = flipped ? "US Dollars ($ USD)" : "Philippine Pesos (\u20B1 PHP)";
+      calcL();
+    });
+    fetch("https://er-api.com").then(r => r.json()).then(d => {
+      if (d && d.rates && d.rates.PHP) rate = d.rates.PHP;
+      document.getElementById("statusRate").innerHTML = "<strong>1 USD = \u20B1" + rate.toFixed(4) + " PHP</strong> (Live mid-market rate)";
+      calcL();
+    }).catch(() => {
+      document.getElementById("statusRate").innerHTML = "<strong>1 USD \u2248 \u20B1" + rate.toFixed(2) + " PHP</strong> (Reference rate)";
+      calcL();
+    });
+  </script>
 </body>
 </html>
