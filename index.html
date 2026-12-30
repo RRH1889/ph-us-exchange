@@ -5,76 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://ph-uscompare.com" />
   <meta name="google-adsense-account" content="ca-pub-6728724493431811" />
-  <title>PH-US Compare | Live USD to PHP Exchange Rate Calculator &amp; Remittance Guide</title>
-  <meta name="description" content="Calculate live USD to PHP exchange rates, compare mid-market rates against bank remittance markups, and plan US-to-Philippines transfers with confidence." />
+  <title>PH-US Compare | Live USD to PHP Exchange Rate Calculator &amp; Guide</title>
+  <meta name="description" content="Calculate live USD to PHP exchange rates, compare mid-market rates against bank markups, and plan US-to-Philippines transfers." />
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; margin: 0; line-height: 1.7; }
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #1e293b; margin: 0; line-height: 1.7; }
     header, footer { background: #0f4c81; color: #fff; padding: 1rem 1.5rem; }
     .wrap { max-width: 940px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
     header a, footer a { color: #e2e8f0; text-decoration: none; margin-left: 1rem; font-weight: 500; }
-    header a:hover, footer a:hover { text-decoration: underline; }
     main { max-width: 940px; margin: 2rem auto; padding: 0 1.25rem; }
-    .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.85rem; margin-bottom: 1.75rem; }
+    .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.75rem; margin-bottom: 1.5rem; }
     .grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: end; margin-top: 1rem; }
     @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-    label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
-    input { width: 100%; padding: 0.8rem; font-size: 1.15rem; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
-    button { background: #0f4c81; color: #fff; border: none; padding: 0.85rem 1.2rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    .rate-pill { background: #f1f5f9; border-radius: 8px; padding: 0.85rem 1rem; margin-top: 1.25rem; font-weight: 600; color: #093358; }
+    input { width: 100%; padding: 0.75rem; font-size: 1.1rem; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
+    button { background: #0f4c81; color: #fff; border: none; padding: 0.8rem 1.1rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .pill { background: #f1f5f9; border-radius: 8px; padding: 0.8rem 1rem; margin-top: 1rem; font-weight: 600; color: #093358; }
     table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
-    th, td { border: 1px solid #e2e8f0; padding: 0.7rem 0.85rem; text-align: left; }
+    th, td { border: 1px solid #e2e8f0; padding: 0.65rem 0.8rem; text-align: left; }
     th { background: #f1f5f9; color: #093358; }
-    .guide-link { display: block; color: #0f4c81; margin: 0.65rem 0; font-weight: 600; text-decoration: none; }
+    .glink { display: block; color: #0f4c81; margin: 0.55rem 0; font-weight: 600; text-decoration: none; }
     h1, h2 { color: #093358; margin-top: 0; }
-    h3 { color: #1e293b; margin: 1.25rem 0 0.4rem; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <strong>PH-US Compare</strong>
-      <nav>
-        <a href="/">Calculator</a>
-        <a href="/guides.html">Guides</a>
-        <a href="/about.html">About</a>
-        <a href="/privacy.html">Privacy</a>
-        <a href="/contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-
+  <header><div class="wrap"><strong>PH-US Compare</strong><nav><a href="/">Calculator</a><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></div></header>
   <main>
     <section class="box">
       <h1>Live USD to PHP Exchange Rate &amp; Remittance Calculator</h1>
-      <p>Convert US Dollars ($ USD) to Philippine Pesos (&#8369; PHP) or Philippine Pesos to US Dollars using real-time mid-market reference data. Use this benchmark to check hidden bank markups before sending remittances, withdrawing freelance earnings, or paying Philippine bills.</p>
+      <p>Convert US Dollars ($ USD) and Philippine Pesos (&#8369; PHP) using real-time mid-market reference data to check bank markups before sending money.</p>
       <div class="grid">
-        <div>
-          <label id="lLabel" for="leftVal">US Dollars ($ USD)</label>
-          <input type="number" id="leftVal" value="100" min="0" step="any" />
-        </div>
+        <div><label id="lLabel" for="leftVal">US Dollars ($ USD)</label><input type="number" id="leftVal" value="100" step="any" /></div>
         <button type="button" id="flipBtn">&#8644; Swap</button>
-        <div>
-          <label id="rLabel" for="rightVal">Philippine Pesos (&#8369; PHP)</label>
-          <input type="number" id="rightVal" min="0" step="any" />
-        </div>
+        <div><label id="rLabel" for="rightVal">Philippine Pesos (&#8369; PHP)</label><input type="number" id="rightVal" step="any" /></div>
       </div>
-      <div class="rate-pill" id="statusRate">Loading live USD to PHP rate...</div>
+      <div class="pill" id="statusRate">Loading live USD to PHP rate...</div>
     </section>
-
     <section class="box">
       <h2>Live USD to PHP Conversion &amp; Spread Comparison Table</h2>
-      <p>Banks and money transfer operators rarely give the pure mid-market exchange rate. The table below compares today's live mid-market value against typical retail remittance spreads (1.5% and 3.0% markups) so you can spot hidden conversion costs immediately.</p>
       <table>
-        <thead>
-          <tr>
-            <th>USD Amount</th>
-            <th>Live Mid-Market (0% Markup)</th>
-            <th>Low-Spread Digital App (~1.5% Markup)</th>
-            <th>Traditional Bank / Counter (~3.0% Markup)</th>
-          </tr>
-        </thead>
+        <thead><tr><th>USD</th><th>Mid-Market (0%)</th><th>Low-Spread App (~1.5%)</th><th>Bank Counter (~3.0%)</th></tr></thead>
         <tbody id="spreadTable">
-          <tr><td>$50</td><td>&#8369;2,925.00</td><td>&#8369;2,881.13</td><td>&#8369;2,837.25</td></tr>
           <tr><td>$100</td><td>&#8369;5,850.00</td><td>&#8369;5,762.25</td><td>&#8369;5,674.50</td></tr>
           <tr><td>$500</td><td>&#8369;29,250.00</td><td>&#8369;28,811.25</td><td>&#8369;28,372.50</td></tr>
           <tr><td>$1,000</td><td>&#8369;58,500.00</td><td>&#8369;57,622.50</td><td>&#8369;56,745.00</td></tr>
@@ -82,62 +51,35 @@
         </tbody>
       </table>
     </section>
-
     <section class="box">
-      <h2>How to Get the Most Philippine Pesos When Sending USD</h2>
-      <h3>1. Compare Net PHP Received—Not Just Upfront Fees</h3>
-      <p>Many transfer services advertise "$0 Transfer Fee" promotions while offering an exchange rate &#8369;1.00 to &#8369;2.00 lower than the interbank rate. On a $1,000 remittance, a &#8369;1.50 exchange rate spread costs &#8369;1,500—far more than a transparent $4.00 upfront fee paired with a near-mid-market rate. Always divide your net Philippine Pesos received by your total US Dollars spent to measure your true effective exchange rate.</p>
-      <h3>2. Understand InstaPay vs. PESONet Settlement Rules</h3>
-      <p>When sending Philippine Pesos to major local banks (BDO, BPI, Metrobank, UnionBank, Security Bank, Landbank) or mobile wallets (GCash and Maya), transfers of &#8369;50,000 or less typically clear instantly 24/7 via <strong>InstaPay</strong>. Transfers above &#8369;50,000 route through <strong>PESONet</strong>, settling in scheduled banking batches on Philippine business days.</p>
-      <h3>3. Avoid Weekend Exchange Rate Buffers</h3>
-      <p>Global foreign exchange markets close from Friday afternoon (New York time) until Sunday evening. Over weekends, many remittance platforms widen their USD/PHP spread by 0.5% to 1.0% to hedge against Monday opening volatility. Scheduling non-urgent transfers between Tuesday and Thursday generally yields tighter rates.</p>
-      <h3>4. Frequently Asked Questions</h3>
-      <p><strong>How often does PH-US Compare update exchange rates?</strong> Our calculator fetches fresh mid-market reference data automatically whenever you load the page so you have an accurate baseline before initiating a transfer.</p>
-      <p><strong>Does this website store my financial calculations?</strong> No. Every calculation executes locally inside your browser using JavaScript; no personal or financial figures are transmitted to external servers.</p>
-      <p><strong>Are these rates guaranteed by banks?</strong> No. Mid-market rates are informational benchmarks. Always review your chosen bank or licensed remittance operator's locked-in rate before confirming a transaction.</p>
+      <h2>How to Maximize Your Net Philippine Pesos</h2>
+      <p><strong>Compare Net PHP Received:</strong> A "$0 Fee" promo offering &#8369;1.50 below mid-market costs &#8369;1,500 on a $1,000 transfer—more than a transparent $4 fee near mid-market. Divide total PHP received by total USD spent to measure your effective rate.</p>
+      <p><strong>InstaPay vs. PESONet:</strong> Transfers up to &#8369;50,000 to BDO, BPI, Metrobank, UnionBank, GCash, or Maya settle 24/7 via InstaPay. Larger transfers over &#8369;50,000 settle in scheduled banking batches via PESONet.</p>
+      <p><strong>Avoid Weekend Markups:</strong> Global forex markets close from Friday afternoon (New York time) until Sunday evening, causing many apps to add a 0.5%–1.0% weekend buffer. Sending Tuesday through Thursday typically gives tighter spreads.</p>
     </section>
-
     <section class="box">
-      <h2>In-Depth US-Philippines Remittance &amp; Finance Guides</h2>
-      <a class="guide-link" href="/guide-remittance-spreads.html">1. How USD to PHP Exchange Rates &amp; Remittance Spreads Really Work</a>
-      <a class="guide-link" href="/guide-transfer-methods.html">2. Comparing US-to-Philippines Transfer Methods: Banks, InstaPay &amp; E-Wallets</a>
-      <a class="guide-link" href="/guide-housing-loans.html">3. Pag-IBIG Fund vs. Philippine Bank Housing Loans Explained</a>
-      <a class="guide-link" href="/guide-dual-currency-budget.html">4. Dual-Currency Budgeting: Managing USD Income &amp; PHP Expenses</a>
-      <a class="guide-link" href="/guide-ofw-remittance-tax-bsp.html">5. OFW Remittance Tax Rules, Documentary Stamp Tax &amp; BSP Limits</a>
+      <h2>US-Philippines Remittance &amp; Finance Guides</h2>
+      <a class="glink" href="/guide-remittance-spreads.html">1. How USD to PHP Exchange Rates &amp; Remittance Spreads Work</a>
+      <a class="glink" href="/guide-transfer-methods.html">2. Comparing US-to-Philippines Transfer Methods: Banks, InstaPay &amp; E-Wallets</a>
+      <a class="glink" href="/guide-housing-loans.html">3. Pag-IBIG Fund vs. Philippine Bank Housing Loans Explained</a>
+      <a class="glink" href="/guide-dual-currency-budget.html">4. Dual-Currency Budgeting: Managing USD Income &amp; PHP Expenses</a>
+      <a class="glink" href="/guide-ofw-remittance-tax-bsp.html">5. OFW Remittance Tax Rules, Documentary Stamp Tax &amp; BSP Limits</a>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap">
-      <span>PH-US Compare &copy; 2026 &bull; Informational reference rates only.</span>
-      <div>
-        <a href="/">Home</a>
-        <a href="/guides.html">Guides</a>
-        <a href="/about.html">About</a>
-        <a href="/privacy.html">Privacy</a>
-        <a href="/contact.html">Contact</a>
-      </div>
-    </div>
-  </footer>
-
+  <footer><div class="wrap"><span>PH-US Compare &copy; 2026</span><div><a href="/">Home</a><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div></div></footer>
   <script>
     let rate = 58.50, flipped = false;
     const lIn = document.getElementById("leftVal"), rIn = document.getElementById("rightVal");
     function fmt(n) { return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
     function buildTable() {
-      const tiers = new Array(50, 100, 500, 1000, 2500);
+      const tiers = new Array(100, 500, 1000, 2500);
       document.getElementById("spreadTable").innerHTML = tiers.map(a => "<tr><td>$" + a.toLocaleString("en-US") + "</td><td>&#8369;" + fmt(a * rate) + "</td><td>&#8369;" + fmt(a * rate * 0.985) + "</td><td>&#8369;" + fmt(a * rate * 0.97) + "</td></tr>").join("");
     }
     function calcL() { const v = parseFloat(lIn.value); rIn.value = isNaN(v) ? "" : (flipped ? v / rate : v * rate).toFixed(2); }
     function calcR() { const v = parseFloat(rIn.value); lIn.value = isNaN(v) ? "" : (flipped ? v * rate : v / rate).toFixed(2); }
-    lIn.addEventListener("input", calcL);
-    rIn.addEventListener("input", calcR);
-    document.getElementById("flipBtn").addEventListener("click", () => {
-      flipped = !flipped;
-      document.getElementById("lLabel").textContent = flipped ? "Philippine Pesos (\u20B1 PHP)" : "US Dollars ($ USD)";
-      document.getElementById("rLabel").textContent = flipped ? "US Dollars ($ USD)" : "Philippine Pesos (\u20B1 PHP)";
-      calcL();
-    });
-    const apiHost = ["open", "er-api", "com"].join(".");
-    fetch("//" + apiHost + "/v6/latest/USD").then(r => r.json()).then(d => {
-      if (d && d.rates && d.rates.PHP) rate = d.rates.PHP;
+    lIn.addEventListener("input", calcL); rIn.addEventListener("input", calcR);
+    document.getElementById("flipBtn").addEventListener("click", () => { flipped = !flipped; document.getElementById("lLabel").textContent = flipped ? "Philippine Pesos (\u20B1 PHP)" : "US Dollars ($ USD)"; document.getElementById("rLabel").textContent = flipped ? "US Dollars ($ USD)" : "Philippine Pesos (\u20B1 PHP)"; calcL(); });
+    fetch("//" + ["open","er-api","com"].join(".") + "/v6/latest/USD").then(r => r.json()).then(d => { if (d && d.rates && d.rates.PHP) rate = d.rates.PHP; document.getElementById("statusRate").textContent = "Live Mid-Market Benchmark: 1 USD = \u20B1" + rate.toFixed(4) + " PHP"; calcL(); buildTable(); }).catch(() => { document.getElementById("statusRate").textContent = "Reference Benchmark: 1 USD \u2248 \u20B1" + rate.toFixed(2) + " PHP"; calcL(); buildTable(); });
+  </script>
+</body>
+</html>
