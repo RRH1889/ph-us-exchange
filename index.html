@@ -131,7 +131,7 @@
     const lIn = document.getElementById("leftVal"), rIn = document.getElementById("rightVal");
     function fmt(n) { return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
     function buildTable() {
-      const tiers =;
+      const tiers = new Array(50, 100, 500, 1000, 2500);
       document.getElementById("spreadTable").innerHTML = tiers.map(amt => {
         return `<tr><td>$${amt.toLocaleString("en-US")}</td><td>&#8369;${fmt(amt * rate)}</td><td>&#8369;${fmt(amt * rate * 0.985)}</td><td>&#8369;${fmt(amt * rate * 0.97)}</td></tr>`;
       }).join("");
@@ -146,4 +146,3 @@
       document.getElementById("rLabel").textContent = flipped ? "US Dollars ($ USD)" : "Philippine Pesos (\u20B1 PHP)";
       calcL();
     });
-    const apiHost = "open." + "er-api." + "com";
